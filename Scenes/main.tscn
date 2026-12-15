@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://cix63ahscvnl7"]
+
+[ext_resource type="Texture2D" uid="uid://b22v6cnf0k5it" path="res://Sprites/Background.png" id="1_8gbba"]
+[ext_resource type="Texture2D" uid="uid://8vqyikpsdslp" path="res://Sprites/Player.png" id="2_jjvhh"]
+[ext_resource type="Script" uid="uid://d8mxqfgt5ygu" path="res://Scripts/Player.gd" id="3_kry3j"]
+[ext_resource type="AudioStream" uid="uid://svuosd5p52xv" path="res://Sounds/Halloween Music.ogg" id="4_jjvhh"]
+[ext_resource type="AudioStream" uid="uid://dnfgxg0qi3fey" path="res://Sounds/WalkingSound.ogg" id="5_kry3j"]
+[ext_resource type="Texture2D" uid="uid://bnkqn7cupdo8v" path="res://Sprites/Pumpkin1.png" id="6_21xkr"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_344ge"]
+radius = 49.0
+height = 146.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_344ge"]
+radius = 23.607021
+
+[node name="Main" type="Node2D" unique_id=1039901298]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1997028639]
+texture_filter = 1
+position = Vector2(576, 328)
+scale = Vector2(2.9696178, 3.1141975)
+texture = ExtResource("1_8gbba")
+
+[node name="Background Music" type="AudioStreamPlayer" parent="." unique_id=234886776]
+stream = ExtResource("4_jjvhh")
+playback_type = 1
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=344105151]
+position = Vector2(576, 328)
+script = ExtResource("3_kry3j")
+
+[node name="Camera" type="Camera2D" parent="Player" unique_id=1015640609]
+position_smoothing_enabled = true
+
+[node name="WalkingSound" type="AudioStreamPlayer2D" parent="Player" unique_id=1089935416]
+stream = ExtResource("5_kry3j")
+volume_db = 10.0
+
+[node name="Texture" type="Sprite2D" parent="Player" unique_id=745753926]
+texture = ExtResource("2_jjvhh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=33568335]
+position = Vector2(-1, -6)
+shape = SubResource("CapsuleShape2D_344ge")
+
+[node name="Pumpkins" type="Node2D" parent="." unique_id=1981662447]
+position = Vector2(503.00003, 232)
+scale = Vector2(2.9696178, 3.1141975)
+
+[node name="Pumpkin1" type="StaticBody2D" parent="Pumpkins" unique_id=1906691987]
+metadata/_edit_group_ = true
+
+[node name="Texture" type="Sprite2D" parent="Pumpkins/Pumpkin1" unique_id=793428920]
+position = Vector2(247.98192, -91.46067)
+scale = Vector2(0.39617088, 0.39617088)
+texture = ExtResource("6_21xkr")
+
+[node name="Hitbox" type="CollisionShape2D" parent="Pumpkins/Pumpkin1" unique_id=1054486304]
+position = Vector2(247.84334, -91.51636)
+shape = SubResource("CircleShape2D_344ge")
+
+[node name="Pumpkin2" type="StaticBody2D" parent="Pumpkins" unique_id=604468902]
+position = Vector2(-421.26633, -108.21407)
+metadata/_edit_group_ = true
+
+[node name="Hitbox" type="CollisionShape2D" parent="Pumpkins/Pumpkin2" unique_id=422687564]
+position = Vector2(247.84335, -91.51635)
+shape = SubResource("CircleShape2D_344ge")
+
+[node name="Texture" type="Sprite2D" parent="Pumpkins/Pumpkin2" unique_id=298910357]
+position = Vector2(247.98192, -91.46067)
+scale = Vector2(0.39617088, 0.39617088)
+texture = ExtResource("6_21xkr")
+
+[node name="Pumpkin3" type="StaticBody2D" parent="Pumpkins" unique_id=1292832293]
+position = Vector2(-557.3108, 17.339941)
+metadata/_edit_group_ = true
+
+[node name="Texture" type="Sprite2D" parent="Pumpkins/Pumpkin3" unique_id=375269448]
+position = Vector2(247.98192, -91.46067)
+scale = Vector2(0.39617088, 0.39617088)
+texture = ExtResource("6_21xkr")
+
+[node name="Hitbox" type="CollisionShape2D" parent="Pumpkins/Pumpkin3" unique_id=43640711]
+position = Vector2(247.84334, -91.51636)
+shape = SubResource("CircleShape2D_344ge")
+
+[node name="Pumpkin4" type="StaticBody2D" parent="Pumpkins" unique_id=1944437230]
+position = Vector2(-182.17833, 20.55104)
+metadata/_edit_group_ = true
+
+[node name="Texture" type="Sprite2D" parent="Pumpkins/Pumpkin4" unique_id=1272840887]
+position = Vector2(247.98192, -91.46067)
+scale = Vector2(0.39617088, 0.39617088)
+texture = ExtResource("6_21xkr")
+
+[node name="Hitbox" type="CollisionShape2D" parent="Pumpkins/Pumpkin4" unique_id=980048950]
+position = Vector2(247.84334, -91.51636)
+shape = SubResource("CircleShape2D_344ge")
+
+[node name="Pumpkin5" type="StaticBody2D" parent="Pumpkins" unique_id=1263114844]
+position = Vector2(42.429695, 155.09613)
+metadata/_edit_group_ = true
+
+[node name="Texture" type="Sprite2D" parent="Pumpkins/Pumpkin5" unique_id=1486734244]
+position = Vector2(247.98192, -91.46067)
+scale = Vector2(0.39617088, 0.39617088)
+texture = ExtResource("6_21xkr")
+
+[node name="Hitbox" type="CollisionShape2D" parent="Pumpkins/Pumpkin5" unique_id=193841927]
+position = Vector2(247.84334, -91.51636)
+shape = SubResource("CircleShape2D_344ge")
+
+[node name="Pumpkin6" type="StaticBody2D" parent="Pumpkins" unique_id=305450106]
+position = Vector2(-464.03278, 220.60257)
+metadata/_edit_group_ = true
+
+[node name="Texture" type="Sprite2D" parent="Pumpkins/Pumpkin6" unique_id=523174480]
+position = Vector2(247.98192, -91.46067)
+scale = Vector2(0.39617088, 0.39617088)
+texture = ExtResource("6_21xkr")
+
+[node name="Hitbox" type="CollisionShape2D" parent="Pumpkins/Pumpkin6" unique_id=1801852965]
+position = Vector2(247.84334, -91.51636)
+shape = SubResource("CircleShape2D_344ge")
+
+[node name="Pumpkin7" type="StaticBody2D" parent="Pumpkins" unique_id=1075447217]
+position = Vector2(-290.27304, -20.87215)
+metadata/_edit_group_ = true
+
+[node name="Texture" type="Sprite2D" parent="Pumpkins/Pumpkin7" unique_id=1127253478]
+position = Vector2(247.98192, -91.46067)
+scale = Vector2(0.39617088, 0.39617088)
+texture = ExtResource("6_21xkr")
+
+[node name="Hitbox" type="CollisionShape2D" parent="Pumpkins/Pumpkin7" unique_id=616319801]
+position = Vector2(247.84334, -91.51636)
+shape = SubResource("CircleShape2D_344ge")
+
+[node name="Pumpkin8" type="StaticBody2D" parent="Pumpkins" unique_id=335203300]
+position = Vector2(-123.921684, 303.77008)
+metadata/_edit_group_ = true
+
+[node name="Texture" type="Sprite2D" parent="Pumpkins/Pumpkin8" unique_id=856250126]
+position = Vector2(247.98192, -91.46067)
+scale = Vector2(0.39617088, 0.39617088)
+texture = ExtResource("6_21xkr")
+
+[node name="Hitbox" type="CollisionShape2D" parent="Pumpkins/Pumpkin8" unique_id=1460731327]
+position = Vector2(247.84334, -91.51636)
+shape = SubResource("CircleShape2D_344ge")
+
+[node name="Pumpkin9" type="StaticBody2D" parent="Pumpkins" unique_id=356296299]
+position = Vector2(-633.0781, 309.87115)
+metadata/_edit_group_ = true
+
+[node name="Texture" type="Sprite2D" parent="Pumpkins/Pumpkin9" unique_id=1664435491]
+position = Vector2(247.98192, -91.46067)
+scale = Vector2(0.39617088, 0.39617088)
+texture = ExtResource("6_21xkr")
+
+[node name="Hitbox" type="CollisionShape2D" parent="Pumpkins/Pumpkin9" unique_id=1518456739]
+position = Vector2(247.84334, -91.51636)
+shape = SubResource("CircleShape2D_344ge")
+
+[node name="Pumpkin10" type="StaticBody2D" parent="Pumpkins" unique_id=1486917304]
+position = Vector2(178.81091, 303.77005)
+metadata/_edit_group_ = true
+
+[node name="Texture" type="Sprite2D" parent="Pumpkins/Pumpkin10" unique_id=1874403807]
+position = Vector2(247.98192, -91.46067)
+scale = Vector2(0.39617088, 0.39617088)
+texture = ExtResource("6_21xkr")
+
+[node name="Hitbox" type="CollisionShape2D" parent="Pumpkins/Pumpkin10" unique_id=293222305]
+position = Vector2(247.84334, -91.51636)
+shape = SubResource("CircleShape2D_344ge")
