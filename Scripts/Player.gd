@@ -19,18 +19,12 @@ func _process(_delta: float) -> void:
 	if Input.is_key_pressed(KEY_W):
 		position -= transform.y * Speed * _delta
 		IsWalking = true
-	if Input.is_key_pressed(KEY_S):
-		position += transform.y * Speed * _delta
-		IsWalking = true
 	if Input.is_key_pressed(KEY_LEFT):
 		rotation -= ChangeInDirection * _delta
 	if Input.is_key_pressed(KEY_RIGHT):
 		rotation += ChangeInDirection * _delta
 	if Input.is_key_pressed(KEY_UP):
 		position -= transform.y * Speed * _delta
-		IsWalking = true
-	if Input.is_key_pressed(KEY_DOWN):
-		position += transform.y * Speed * _delta
 		IsWalking = true
 	if IsWalking == true and not $WalkingSound.playing:
 		$WalkingSound.play()
