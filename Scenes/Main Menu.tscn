@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bmmba2ks03rso" path="res://Scripts/Play Button.gd" id="1_totuj"]
 [ext_resource type="Script" uid="uid://bdlkdorqv2r2y" path="res://Scripts/Quit Button.gd" id="2_hcxxy"]
+[ext_resource type="AudioStream" uid="uid://bpic5qj7jg8qb" path="res://Sounds/Background Music Menu.ogg" id="3_ur25d"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ew5mj"]
 bg_color = Color(1, 1, 1, 1)
@@ -75,3 +76,9 @@ theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_ew5mj")
 text = "Quit"
 script = ExtResource("2_hcxxy")
+
+[node name="Background Music" type="AudioStreamPlayer" parent="." unique_id=2104132669]
+stream = ExtResource("3_ur25d")
+volume_db = -17.5
+autoplay = true
+playback_type = 1
