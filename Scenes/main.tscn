@@ -1,14 +1,10 @@
 [gd_scene format=4 uid="uid://cix63ahscvnl7"]
 
 [ext_resource type="Texture2D" uid="uid://b22v6cnf0k5it" path="res://Sprites/Background.png" id="1_8gbba"]
-[ext_resource type="AudioStream" uid="uid://cd4h7yo11p0ei" path="res://Sounds/Background Music.ogg" id="2_hptm8"]
+[ext_resource type="Script" uid="uid://wkfw6a1mb3k1" path="res://Scripts/Pumpkin Init.gd" id="1_21xkr"]
 [ext_resource type="Texture2D" uid="uid://8vqyikpsdslp" path="res://Sprites/Player.png" id="2_jjvhh"]
 [ext_resource type="Script" uid="uid://d8mxqfgt5ygu" path="res://Scripts/Player.gd" id="3_kry3j"]
 [ext_resource type="AudioStream" uid="uid://dnfgxg0qi3fey" path="res://Sounds/WalkingSound.ogg" id="5_kry3j"]
-[ext_resource type="Texture2D" uid="uid://bnkqn7cupdo8v" path="res://Sprites/Pumpkin1.png" id="6_21xkr"]
-[ext_resource type="Script" uid="uid://6ufp6xspp01x" path="res://Scripts/Pumpkin Area.gd" id="6_hptm8"]
-[ext_resource type="Texture2D" uid="uid://3t6dvia4sh2j" path="res://Sprites/Pumpkin2.png" id="7_344ge"]
-[ext_resource type="Texture2D" uid="uid://cyp3nlujtmicq" path="res://Sprites/Pumpkin3.png" id="8_ynf5e"]
 [ext_resource type="Script" uid="uid://cvk6trxti3q0h" path="res://Scripts/Quit Game Key.gd" id="9_ynf5e"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_afpht"]
@@ -24,12 +20,6 @@ sources/0 = SubResource("TileSetAtlasSource_afpht")
 radius = 50.0
 height = 148.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_344ge"]
-radius = 58.30952
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_hptm8"]
-radius = 59.135437
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hptm8"]
 size = Vector2(9416, 1269)
 
@@ -43,16 +33,11 @@ size = Vector2(1608, 3240)
 size = Vector2(2080, 3240)
 
 [node name="Main" type="Node2D" unique_id=1039901298]
+script = ExtResource("1_21xkr")
 
 [node name="Background" type="TileMapLayer" parent="." unique_id=1440073744]
 tile_map_data = PackedByteArray("AAAAAAEAAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAD/////AAAAAAAAAAAAAP//AAAAAAAAAAABAP//AAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAD+/wEAAAAAAAAAAAACAP//AAAAAAAAAAD///7/AAAAAAAAAAAAAP7/AAAAAAAAAAABAP7/AAAAAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAD+/wIAAAAAAAAAAAD+//7/AAAAAAAAAAACAP7/AAAAAAAAAAAAAAMAAAAAAAAAAAD//wMAAAAAAAAAAAD+/wMAAAAAAAAAAAD9/wMAAAAAAAAAAAD9/wIAAAAAAAAAAAD9/wEAAAAAAAAAAAD9/wAAAAAAAAAAAAD9////AAAAAAAAAAD9//7/AAAAAAAAAAD+//3/AAAAAAAAAAD9//3/AAAAAAAAAAD///3/AAAAAAAAAAAAAP3/AAAAAAAAAAABAP3/AAAAAAAAAAACAP3/AAAAAAAAAAADAP3/AAAAAAAAAAADAP7/AAAAAAAAAAADAP//AAAAAAAAAAADAAAAAAAAAAAAAAADAAIAAAAAAAAAAAADAAEAAAAAAAAAAAADAAMAAAAAAAAAAAACAAMAAAAAAAAAAAABAAMAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_w4xwv")
-
-[node name="Background Music" type="AudioStreamPlayer" parent="." unique_id=234886776]
-stream = ExtResource("2_hptm8")
-volume_db = -17.5
-autoplay = true
-playback_type = 1
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=344105151]
 position = Vector2(576, 328)
@@ -71,217 +56,6 @@ texture = ExtResource("2_jjvhh")
 [node name="Hitbox" type="CollisionShape2D" parent="Player" unique_id=437262365]
 position = Vector2(0, -7)
 shape = SubResource("CapsuleShape2D_pw3dj")
-
-[node name="Pumpkins" type="Node2D" parent="." unique_id=2140112509]
-
-[node name="Pumpkin1" type="StaticBody2D" parent="Pumpkins" unique_id=1594214142]
-position = Vector2(-1700, 732)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin1" unique_id=1953503470]
-texture = ExtResource("6_21xkr")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin1" unique_id=657745037]
-shape = SubResource("CircleShape2D_344ge")
-
-[node name="Pumpkin2" type="StaticBody2D" parent="Pumpkins" unique_id=789660581]
-position = Vector2(1593, 1512)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin2" unique_id=1380620735]
-texture = ExtResource("6_21xkr")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin2" unique_id=983972431]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin3" type="StaticBody2D" parent="Pumpkins" unique_id=1218380497]
-position = Vector2(-1202, 1457)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin3" unique_id=46772358]
-texture = ExtResource("6_21xkr")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin3" unique_id=1050697457]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin4" type="StaticBody2D" parent="Pumpkins" unique_id=1696203584]
-position = Vector2(-942, -275)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin4" unique_id=1681405272]
-texture = ExtResource("6_21xkr")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin4" unique_id=942332627]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin5" type="StaticBody2D" parent="Pumpkins" unique_id=735594330]
-position = Vector2(2368, 1560)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin5" unique_id=984254081]
-texture = ExtResource("6_21xkr")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin5" unique_id=1976126126]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin6" type="StaticBody2D" parent="Pumpkins" unique_id=761802611]
-position = Vector2(2746, -970)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin6" unique_id=1078026105]
-texture = ExtResource("6_21xkr")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin6" unique_id=1567728261]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin7" type="StaticBody2D" parent="Pumpkins" unique_id=101652164]
-position = Vector2(-640, 400)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin7" unique_id=2014372457]
-texture = ExtResource("6_21xkr")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin7" unique_id=648173604]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin8" type="StaticBody2D" parent="Pumpkins" unique_id=1696217270]
-position = Vector2(122, 155)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin8" unique_id=1469998791]
-texture = ExtResource("6_21xkr")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin8" unique_id=68255499]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin9" type="StaticBody2D" parent="Pumpkins" unique_id=1193141084]
-position = Vector2(1967, 501)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin9" unique_id=1925026628]
-texture = ExtResource("7_344ge")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin9" unique_id=1896940994]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin10" type="StaticBody2D" parent="Pumpkins" unique_id=1314238062]
-position = Vector2(-1325, -915)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin10" unique_id=1948861769]
-texture = ExtResource("7_344ge")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin10" unique_id=185108331]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin11" type="StaticBody2D" parent="Pumpkins" unique_id=1352773585]
-position = Vector2(853, 507)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin11" unique_id=1508425480]
-texture = ExtResource("7_344ge")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin11" unique_id=1314785385]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin12" type="StaticBody2D" parent="Pumpkins" unique_id=224168735]
-position = Vector2(-1773, -171)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin12" unique_id=371535642]
-texture = ExtResource("7_344ge")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin12" unique_id=704820969]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin13" type="StaticBody2D" parent="Pumpkins" unique_id=291796831]
-position = Vector2(215, -653)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin13" unique_id=1266355305]
-texture = ExtResource("7_344ge")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin13" unique_id=325307831]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin14" type="StaticBody2D" parent="Pumpkins" unique_id=524027550]
-position = Vector2(758, -442)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin14" unique_id=1679040117]
-texture = ExtResource("7_344ge")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin14" unique_id=1624765866]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin15" type="StaticBody2D" parent="Pumpkins" unique_id=1233694475]
-position = Vector2(-152, 1486)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin15" unique_id=1278009936]
-texture = ExtResource("8_ynf5e")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin15" unique_id=1805783179]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin16" type="StaticBody2D" parent="Pumpkins" unique_id=1460260344]
-position = Vector2(1653, -760)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin16" unique_id=1092497043]
-texture = ExtResource("8_ynf5e")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin16" unique_id=1498294981]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin17" type="StaticBody2D" parent="Pumpkins" unique_id=148646188]
-position = Vector2(-152, -845)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin17" unique_id=1963362449]
-texture = ExtResource("8_ynf5e")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin17" unique_id=1604076052]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin18" type="StaticBody2D" parent="Pumpkins" unique_id=1386433680]
-position = Vector2(-1370, 260)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin18" unique_id=989361730]
-texture = ExtResource("8_ynf5e")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin18" unique_id=1368773308]
-shape = SubResource("CircleShape2D_hptm8")
-
-[node name="Pumpkin19" type="StaticBody2D" parent="Pumpkins" unique_id=34424254]
-position = Vector2(624, 1226)
-script = ExtResource("6_hptm8")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pumpkins/Pumpkin19" unique_id=559520467]
-texture = ExtResource("8_ynf5e")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pumpkins/Pumpkin19" unique_id=1096037955]
-shape = SubResource("CircleShape2D_hptm8")
 
 [node name="Quit?" type="Node" parent="." unique_id=2140219177]
 script = ExtResource("9_ynf5e")

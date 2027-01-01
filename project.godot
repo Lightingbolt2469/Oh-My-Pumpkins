@@ -17,8 +17,8 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 
 [display]
 
-window/size/viewport_width=1300
-window/size/viewport_height=800
+window/size/viewport_width=2000
+window/size/viewport_height=1000
 window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"

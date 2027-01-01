@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dgyy2b8e3xx40"]
+
+[ext_resource type="Script" uid="uid://6ufp6xspp01x" path="res://Scripts/Pumpkin Position.gd" id="1_s0bae"]
+[ext_resource type="Texture2D" uid="uid://bnkqn7cupdo8v" path="res://Sprites/Pumpkin1.png" id="2_edsf5"]
+[ext_resource type="Script" uid="uid://bgokpl83h2eej" path="res://Scripts/Random Texture.gd" id="3_edsf5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s0bae"]
+radius = 58.30952
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ynf5e"]
+radius = 96.0
+
+[node name="Main" type="Node2D" unique_id=1908274312]
+
+[node name="Pumpkin" type="StaticBody2D" parent="." unique_id=1722730762]
+script = ExtResource("1_s0bae")
+metadata/_edit_group_ = true
+
+[node name="Texture" type="Sprite2D" parent="Pumpkin" unique_id=492331450]
+texture = ExtResource("2_edsf5")
+script = ExtResource("3_edsf5")
+
+[node name="Hitbox" type="CollisionShape2D" parent="Pumpkin" unique_id=1364060470]
+shape = SubResource("CircleShape2D_s0bae")
+
+[node name="Area Hurtbox" type="Area2D" parent="Pumpkin" unique_id=1520323922]
+
+[node name="Hurtbox" type="CollisionShape2D" parent="Pumpkin/Area Hurtbox" unique_id=1110815861]
+shape = SubResource("CircleShape2D_ynf5e")
